@@ -1,0 +1,18 @@
+config:
+  gcp:project: my-gcp-project
+  gcp:region: us-central1
+
+resources:
+
+  retailDataset:
+    type: gcp:bigquery:Dataset
+    properties:
+      datasetId: retail_ds
+      location: US
+
+  salesOrdersTable:
+    type: gcp:bigquery:Table
+    properties:
+      datasetId: ${retailDataset.datasetId}
+      tableId: sales_orders
+      schema: ${file("./schemas/sales_orders.json")}
